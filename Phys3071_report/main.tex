@@ -1,0 +1,425 @@
+\documentclass[12pt]{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=1.5cm,right=2cm,marginparwidth=1.75cm]{geometry}
+\usepackage{setspace}
+    \setstretch{1.5}
+\parindent=1cm
+%\setlength{\parindent}{1cm} % Set the indentation to 1cm
+
+% Useful packages
+\usepackage{listings}
+\usepackage{comment}
+    \excludecomment{mycomment}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{tikz}
+    \usetikzlibrary{calc}
+    \usetikzlibrary{arrows,positioning, automata}
+
+%\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+
+\definecolor{darkblue}{RGB}{15,15,200}
+\definecolor{green}{RGB}{0,128,0}
+\definecolor{lightblue}{RGB}{2,157,225}
+\definecolor{grey}{RGB}{80,80,50}
+\definecolor{Gray}{RGB}{250,250,250}
+
+\begin{document}
+
+\doublespacing % Set double spacing
+{\fontsize{12}{14}\selectfont % Set font size 12 and line spacing of 14pt
+
+
+%%%heading of the document%%%
+\begin{center}
+    {\Large\textbf{The Hong Kong University of Science and Technology}}
+    \\\vspace{0.45cm}
+    {\Large\textbf{PHYS3071 Report}}
+    \\\vspace{0.1cm}
+    {\Large    \textbf{Cepheid as distance indicators}}
+    \\{\large{Spring 2024, HKUST}}
+    \\\vspace{1cm}
+   
+    \begin{tabular}{@{} *{3}{c} @{}} % Adjust the number '4' to match the number of names
+        \normalsize \textbf{Ip Yan Hei} & \normalsize  \textbf{Lui King San} & \normalsize \textbf{Yuen Lok Yin} \\ % Add or remove names as needed
+    \end{tabular}
+    \noindent\rule{15cm}{0.4pt}
+    
+\end{center}
+\section*{1. Introduction}
+\hspace{7.5mm}  Distance indicators are important in astronomy observation and research in related fields. They play an important role in determining the distance of celestial objects and serve as a crucial tool for measuring the Hubble constant and the scale of cosmic structures [1]. As a star changes its brightness with a stable amplitude and period, the cepheid variable is the most commonly used and most reliable distance indicator for short-distance measurement [2]. This paper aims to review the properties of the cepheid and its use as a distance indicator in astronomy observation.
+
+
+
+
+\begin{mycomment}
+\section*{1. Introduction}
+    \hspace{7.5mm} The variation in brightness exhibited by Cepheid variables was first observed by astronomers in the 18th century [3] [4]. However, it was not until the early 19th century that Henrietta Swan Leavitt made the groundbreaking discovery of the relationship between the period and luminosity of these stars [5]. This key property of cepheids has become an important tool in various research areas within astrophysics.
+
+In 1924, Edwin Hubble utilized the period-luminosity relationship to determine the distances to classical Cepheids in the Andromeda Galaxy. His findings revealed that these variables were not part of our own Milky Way galaxy, marking a major advancement in our understanding of the universe [6].
+
+Expanding upon Hubble's work, subsequent studies in 1929 utilized Cepheid variables to measure distances to several galaxies [3]. As the recession of the galaxy was observed and the distances between them were measured, an extraordinary discovery was made: the universe is expanding. These discoveries revolutionized the field of cosmology, fundamentally reshaping our knowledge of the structure and evolution of the universe.
+\end{mycomment}
+
+
+\section*{2. Backgrounds and Theoretical Basis}
+\subsection*{2.1 Classical Cepheid}
+\hspace{7.5mm}Classical cepheids, also known as Type I cepheids, exhibit regular and nearly sinusoidal light curves during their pulsation cycle. They are typically young population I stars, rich in metal elements, having masses of around, with the luminosity of, which occupy a position on the HR-diagram between giants and super-giants, with a spectral class ranging from F6 to K2 (Figure 1) [7][8].
+
+%\begin{mycomment}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{HR-vartype.svg.png}
+  \caption{Different types of Cepheids on the HR diagram[19].}
+  \label{fig:image}
+\end{figure}
+%\end{mycomment}
+
+Their period-luminosity relationship is well-defined; the longer the brightness-varying period of a cepheid, the stronger its luminosity [9]. The following equation represents the correlation between the period (P)\footnote{the period mentioned here and below both use "days" as unit} and the mean absolute magnitude ($M_v$) of classical cepheids, which draw from the results of a cross-check utilizing the stellar paradox for the 10 closest cepheids in proximity (Table 1) [10][11].
+
+$$ M_v = -2.43 \pm 0.12(\log_{10}(P)- 1) - (4.05 \pm 0.02) \qquad \qquad \textbf{... (1)}$$
+
+Most of the pulsation periods in the Milky Way span from a few days to a few weeks, with amplitudes that vary from several tenths of a magnitude to approximately two magnitudes (see Appendix 5.1). [12][13].
+
+
+
+\subsection*{2.2 Type II Cepheid}
+\hspace{7.5mm} Type II cepheids are variable stars that are typically old population II stars with a lower abundance of metal elements. Similar to Type I cepheids, Type II cepheids also exhibit a positive correlation between their pulsation period and luminosity. However, they appear fainter than classical Cepheid, with a corresponding period of approximately 1.6 magnitudes [14]. About their period, Type II cepheids are divided into three subclasses: BL Herculis ($1 \sim 4$ days), W Virginis ($10 \sim 20$ days), and RV Tauri ($>20$ days) (Figure 1, 2) [15].
+
+%\begin{mycomment}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image1.png}
+    \caption{\textit{Period-Luminosity Relationship of Type I and II Cepheid[21]}}
+    \label{fig:enter-label}
+\end{figure}
+%\end{mycomment}
+
+\subsection*{2.3 \texorpdfstring{Kappa-mechanism($\kappa$-mechanism)}{Kappa-mechanism}}
+\hspace{7.5mm} The period-luminosity relationship in Cepheid stars is explained by the, which is influenced by the ionization process of helium in the energy-absorbing layer of the star's atmosphere. The value refers to the radioactive opacity at specific depths within the stellar atmosphere, which is proportional to densities ($\kappa \propto \rho $). In cepheids, the main factor affecting the opacity is the ionization process of helium. When some atoms are reduced, the atmosphere becomes less opaque, and hence the luminosity drops. This traps radiation energy flow and leads to an increase in the overall temperature of the star, thus causing it to expand due to the Virial theorem and kinetic theorem. Conversely, when ions are heated up and ionized to ions, the energy-absorbing layer becomes opaque again, allowing radiation to escape. This causes the overall temperature of the star to drop and contract, the cyclic process maintains the hydro-static equilibrium of the star, while the variation in opacity also results in variations in luminosity [16][17]. The cycle is explained easily by Kramers' opacity law:
+$$\kappa \propto \rho T^{-3.5}$$
+When kappa increases during ionization, Eddington luminosity ($L_{ed}$) increases and once reached, convection takes over and the atmosphere expands due to net outward force(see appendix 5.3, 5.4), which causes temperature drop (as Kramer's' opacity law shows). The de-ionization case is similar.
+
+
+%\begin{mycomment}
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \node[circle, draw] (left) at (-3, 0) {${He}^{+}$};
+    \node[circle, draw] (right) at (3, 0) {${He}^{2+}$};
+    
+    \draw[->] (left) to[bend left = 60] node[above,above]{heat up,opacities rise}(right);
+    \draw[->] (right) to[bend left = 60] node[below, below] {cool down,opacities drop}(left);
+  \end{tikzpicture}
+  \caption{The pulsation process}
+\end{figure}
+%\end{mycomment}
+
+
+In the depth of the energy-absorbing layer (He II layer) in Cepheid stars plays a crucial role in determining the length of their period. This layer is responsible for the ionization of helium, which affects the opacity of the star's atmosphere. For low-temperature stars like type K and M stars, the energy-absorbing layer is located deep inside the star. This results in suppressed variations caused by the ionization process, leading to shorter periods or even insignificant pulsations. In contrast, stars with higher temperatures, like type O and B stars, have a shallow energy-absorbing layer near the surface, which does not drive significant pulsations and does not exhibit the characteristic period-luminosity relationship observed in Cepheids [18]. 
+
+Stars with a suitable depth of the energy-absorbing layer, like Cepheid, are located in the instability strip of the HR diagram, which shows a relationship between the higher luminosity and the lower temperature (Figure 4) and hence deeper the layer, thus it takes longer to reach its maximum size before starting to contract again. This explains why stars with higher luminosities are associated with longer periods of pulsation.
+
+
+
+%\begin{mycomment}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{HR-diag-instability-strip.svg.png}
+  \caption{The instability strip on the HR diagram[20].}
+  \label{fig:image}
+\end{figure}
+%\end{mycomment}
+
+
+
+\section*{3. Application and Example of using Cepheid as Distance Indicators}
+\subsection*{3.1 Measuring distance of the celestial object}
+
+%\begin{mycomment}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image1.png}
+    \caption{\textit{Period-Luminosity Relationship of Type I and II Cepheid[21]}}
+    \label{fig:enter-label}
+\end{figure}
+%\end{mycomment}
+
+\hspace{7.5mm} In this section, it is assumed that the Type I Cepheid is used as a distance indicator. There are several steps to calculate the distance. [21]
+
+%list
+\begin{enumerate}[label={\arabic*.}]
+%point 1
+    \item The apparent magnitude values for the Cepheid can be derived from photometric observations, including estimations made with the naked eye, photographic plates, or photoelectric CCD \footnote{charge-coupled device (CCD) is a light-sensitive integrated circuit that captures images by converting photons to electrons.} pictures.
+
+    %point 2
+    \item A light curve like the one shown for a cepheid in the LMC \footnote{Large Magellanic Clouds} is obtained by plotting apparent magnitude values from observations made at various intervals.
+
+    %point 3
+    \item Two numbers can be obtained from the photometric data and the light curve: the periods (in days) of the Cephid and its average apparent magnitude. 
+
+    %point 4
+    \item  By interpolating the period-luminosity graph, we can calculate the Cepheid's mean absolute magnitude, $M$.
+
+    %point 5
+    \item  Once both the absolute magnitude $M$ and the apparent magnitude $m$ are obtained, the distance-modulus equation could then be solved to give the value $d$, the distance of the cepheid from Earth.
+
+    $$ m - M = 5 log (d/10 ) \iff \quad d = 10 ^ {(m - M + 5)/5}$$
+\end{enumerate}
+
+%\begin{mycomment}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image.png}
+    \caption{Light Curve for LMC Cepheid[21]}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image2.png}
+    \caption{Period-Luminosity Plot for Cepheids[21]\protect\footnotemark}
+    \label{fig:enter-label}
+\end{figure}
+\footnotetext{Cepheids in the Milky Way are the basis for this graph, with M as the x-axis and period as the y-axis.}
+%\end{mycomment}
+    
+If the distance to the LMC, which contains the cepheid has been determined, it can be assumed that the LMC is modest about our distance from it.
+
+Astronomers often attempt to observe as many Cepheids as possible in the galaxies to obtain a more precise distance. The statistical errors for the calculated distance could be reduced when sampling more stars (see Appendix 5.2).
+
+\subsection*{3.2 Standard Candles}
+\hspace{7.5mm}Standard candles are celestial objects with a known absolute magnitude.[21] Type I and II cepheids are good examples because all cepheids with equal periods are assumed to have the same absolute magnitude. Thus, by measuring the apparent magnitude of the cepheid, its distance based on the period-luminosity relationship could be found. For example, for two cepheids having the same period, one is paler than the other, so we know it is further away ($m \propto log d $).
+
+
+\subsection*{3.3 Measurement of the Hubble Constant}
+\hspace{7.5mm}Due to the redshift of the galaxies, and based on the assumption that absolute magnitudes, apparent magnitudes, and the periods of cepheids do follow Gaussian distribution \footnote{gaussian distribution is the same as normal distribution.} (Appendix 5.6), the Hubble constant $H_0 = \frac{v}{d}$, $v$ is the recessional velocity of the galaxy and $d$ is the distance of the cepheid from Earth), can be determined from the direct relationship between the period of a cepheid variable and intrinsic luminosity. 
+A team of researchers determined the Hubble constant by Cepheid in 2009 [22], using Cepheid distances and considering 23 different galaxies, $H_0$ was determined such that it was measured to be lying between $66\pm7km/s/Mpc$ and $80\pm5km/s/Mpc$, and the best fit of the distance modulus gave the value of $73\pm3km/s/Mpc$ [22].   
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{pic1.png}
+    \caption{velocity-distance plot for galaxies with Cepheid distance[22]\protect\footnotemark }
+    \label{fig:enter-label}
+\end{figure}
+\footnotetext{The slopes in the graph are the measured Hubble constant}
+Such that as shown in Figure 9, the measured values of $H_0$ between 1991 to 2009 were in the range $60-80 km/s/Mpc$, meaning that the result was within the range.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Picture2.png}
+    \caption{Values of the Hubble constant determined from 1990 to 2009[22]}
+    \label{fig:enter-label}
+\end{figure}
+
+According to researchers, up to 2020, the precision of the measured value of $H_0$ was 2\% [23]. The precision of the measurements can be made within 1\%, using the Gaia space observatory of ESA (European Space Agency).  In theory, 0.4\% precision can be provided by the MW\footnote{MW cepheids: The cepheids are located in the Milky Way} Cepheids from their HST observations\footnote{HST: Hubble Space Telescope}, if there is no further degeneration.
+
+
+
+\subsection*{3.4 Limitations of using Cepheid as distance indicators}
+\hspace{7.5mm} There are several limitations to using cepheids as distance indicators. Photographic plates are still a method for astronomers to estimate star fluxes until recently. It always resulted in inaccurate flux measurements due to their non-linearity. Moreover, massive stars are usually located at distant birthplaces, so dust absorption may cause inaccurate luminosity measurements.
+Besides that, ground-based telescopes are hard to distinguish Cepheids from the diffuse light of their home galaxies due to Earth's unstable atmosphere [25]. Besides, some type II cepheids do not have a well-defined Period-Luminosity relationship, these special cases have brought trouble to the research on the measurement of the Hubble constant[26][27].
+    
+
+\section*{4. Conclusion}
+\hspace{7.5mm}In conclusion, cepheids can be used as distance indicators of their home galaxies from the period-luminosity relationship.  Also, they can be used for measuring the Hubble constant, which determines the rate of expansion of the universe. 
+Looking forward, with more advanced theory and the use of astronomical instruments with higher precision, the accuracy of the measurements of the distances of galaxies and celestial bodies will be improved.
+
+
+\newpage
+\section*{5. Appendix}
+\subsection*{Appendix 5.1 - Example of Type I Cepheid}
+\begin{table}[H]
+\centering
+    \begin{tabularx}{\textwidth}{|X|X|X|X|X|X|X|X|}
+    \hline
+    Designation (name) & Maximum Apparent magnitude (mV) & Minimum Apparent magnitude (mV) & Period (days) & Spectral class \\
+    \hline
+    $\eta$ Aql & 3m.48 & 4m.39 & 07.17664 & F6 Ibv  \\ \hline
+    FF Aql & 5m.18 & 5m.68 & 04.47 & F5Ia-F8Ia  \\ \hline
+    TT Aql & 6m.46 & 7m.7 & 13.7546 & F6-G5  \\ \hline
+    U Aql & 6m.08 & 6m.86 & 07.02393 & F5I-II-G1  \\ \hline
+    T Ant & 5m.00 & 5m.82 & 05.898 & G5 \\ \hline
+    RT Aur & 5m.00 & 5m.82 & 03.73 & F8Ibv  \\ \hline
+    l Car & 3m.28 & 4m.18 & 35.53584 & G5 Iab/Ib  \\ \hline
+    $\delta$ Cep & 3m.48 & 4m.37 & 05.36634 & F5Ib-G2Ib \\ \hline
+    AX Cir & 5m.65 & 6m.09 & 05.273268 & F2-G2II \\ \hline
+    BP Cir & 7m.31 & 7m.71 & 02.39810 & F2/3II-F6 \\ \hline
+    S Cru & 6m.22 & 6m.92 & 04.68997 & F6-G1Ib-II  \\ \hline
+    T Cru & 6m.32 & 6m.83 & 06.73331 & F6-G2Ib  \\ \hline
+    X Cyg & 5m.85 & 6m.91 & 16.38633 & G8Ib \\ \hline
+    SU Cyg & 6m.44 & 7m.22 & 03.84555 & F2-G0I-II \\ \hline
+    $\beta$ Dor & 3m.46 & 4m.08 & 09.8426 & F4-G4Ia-II  \\ \hline
+    $\zeta$ Gem & 3m.62 & 4m.18 & 10.15073 & F7Ib to G3Ib  \\ \hline
+    V473 Lyr & 5m.99 & 6m.35 & 01.49078 & F6Ib-II  \\ \hline
+    R Mus & 5m.93 & 6m.73 & 07.51 & F7Ib-G2  \\ \hline
+    S Mus & 5m.89 & 6m.49 & 09.66007 & F6Ib-G0  \\ \hline
+    S Nor & 6m.12 & 6m.77 & 09.75411 & F8-G0Ib \\ \hline
+    QZ Nor & 8m.71 & 9m.03 & 03.786008 & F6I \\ \hline
+    V340 Nor & 8m.26 & 8m.60 & 11.2888 & G0Ib \\ \hline
+    \end{tabularx}
+\caption{Example of Type I Cepheid}
+\end{table}
+
+\subsection*{Appendix 5.2 - Period-Luminosity relationship between common Type I Cepheid}
+\begin{table}[H]
+\centering
+    \begin{tabularx}{\textwidth}{|X|X|X|X|X|X|X|X|X|X|}
+    \hline
+    ID & P(days) & log P & $\langle V \rangle$ & $\langle I \rangle$ & $\langle K \rangle$ & $\langle B - V \rangle$ & $E (B-V )$ & $A_V$  & $A_K$ \\ \hline
+
+    $\ell$ C&35.551&1.5509&3.732&2.557&1.071&1.299&0.17&0.52&0.06\\ \hline
+    $\zeta$ Gem&10.151&1.0065&3.911&3.085&2.097&0.798&0.018&0.06&0.01\\ \hline
+    $\beta$ Dor&9.8424&0.9931&3.751&2.943&1.944&0.807&0.044&0.25&0.03\\ \hline
+    W Sgr&7.595&0.8805&4.667&3.862&2.796&0.746&0.111&0.37&0.04\\ \hline
+    X Sgr&7.013&0.8459&4.556&3.661&2.557&0.739&0.197&0.58&0.07\\ \hline
+    Y Sgr&5.773&0.7614&5.743&4.814&3.582&0.856&0.205&0.67&0.07\\ \hline
+    $\delta$ Cep&5.366&0.7297&3.960&3.204&2.310&0.657&0.092&0.23&0.03\\ \hline
+    FF Aql&4.471&0.6504&5.372&4.510&3.465&0.756&0.224&0.64&0.08\\ \hline
+    T Vul&4.436&0.6469&5.752&5.052&4.187&0.635&0.064&0.34&0.02\\ \hline
+    RT Aur&3.728&0.5715&5.464&4.778&3.925&0.595&0.051&0.20&0.02\\ \hline
+    \end{tabularx}
+\caption{Physics properties of some Cepheid[13]}
+\end{table}
+
+Relationship between period $P$ and the distance $d$(with $V$ and $I$ representing visual and near-infrared apparent mean magnitudes respectively)[24]:
+$$ 5 \textbf{ } log_{10}d = V + 3.34 \textbf{ } log_{10}P - 2.45(V-I) + 10.52$$
+
+\subsection*{Appendix 5.3 - Change of Eddington luminosity during kappa mechanism }
+\begin{align*}
+     L_{ed} = \frac{4\pi c}{ \kappa} \cdot Gm(r) &\implies
+     L_{ed} \propto \frac{1}{\kappa}
+\end{align*}
+\subsection*{Appendix 5.4 - Outward force produced when over Eddington luminosity}
+\begin{align*}
+    L(r) &\geq L_{ed} \\
+    \frac{\rho(r) \kappa}{4\pi c} &\geq \frac{Gm(r)}{r^2} \rho(r) \\
+    \left| \frac{dP}{dr}_{rad} \right| &\geq \left| \frac{dP}{dr} \right|
+\end{align*}
+Thus outward pressure and hence an outward net force are produced.
+
+\subsection*{Appendix 5.5 - Different contributions factors of opacities}
+- Bound-free:
+$$\overline{\kappa}_{bf} = 4.34 \times 10^{21} \cdot \frac{g_{bf}}{t} \cdot X_{Z,He}(1+X_H) \cdot \rho (\frac{T}{K})^{-3.5}$$
+- Free-Free:
+$$\overline{\kappa}_{ff} = 3.68 \times 10^{18} \cdot g_{ff} (1 - X_{Z,He})(1 + X_H) \cdot \rho (\frac{T}{K})^{-3.5}$$
+- Electron-scattering(only consider Thomson scattering):
+$$\kappa_{Ts} = 0.02(1 + X_H)$$
+* $g_{bf}$,$g_{ff}$ : Gaunt factors \\
+* t: correction factor(with value between $1 \sim 10^2$) \\
+
+$\implies$ general Kramer's opacity law:
+$$\kappa \propto \rho T^{-3.5}$$
+
+\newpage
+\subsection*{Appendix 5.6 - Gaussian distribution [28]}
+Gaussian distribution is a type of continuous distribution of probability for a random variable which is real. The probability density function (PDF) is: $$f(x) = \frac{e^-\frac{(\frac{x-\mu}{\sigma})^2}{2}}{\sigma\sqrt{2\pi}}$$
+where $\mu$ is the mean of the distribution, $\sigma$ is the standard deviation of the variable, and we say: $X \sim N(\mu,\sigma^2)$
+
+
+
+
+\newpage
+\section*{6. Reference}
+\begin{enumerate}[label={[\arabic*]}]
+    \item “Three Steps to the Hubble Constant,” science.nasa.gov. \url{https://science.nasa.gov/image-detail/hubble-distance-ladder-stsci-01evsw8v60tdzv2m2v1m1j8as8/} (accessed Apr. 04, 2024). 
+    
+    \item Australia Telescope National Facility, “Cepheid Variable Stars \& Distance,” \\Csiro.au, May 08, 2019. \url{https://www.atnf.csiro.au/outreach/education/senior/astrophysics/variable_cepheids.html}
+
+    \item L. T A N V, “Cepheids as Distance Indicators,” 1996. Accessed: Apr. 04, 2024. [Online]. Available: \url{https://arxiv.org/pdf/astro-ph/9611027}
+    
+    \item E. Pigott, “Observations of a New Variable Star. In a Letter from Edward Pigott, Esq. to Sir H. C. Englefield, Bart. F. R. S. and A. S.,” Philosophical Transactions of the Royal Society of London, vol. 75, pp. 127–136, 1785, Accessed: Apr. 04, 2024. [Online]. Available: \url{https://www.jstor.org/stable/106750?origin=ads}
+    ‌
+    \item H. S. Leavitt and E. C. Pickering, “Periods of 25 Variable Stars in the Small Magellanic Cloud.,” Harvard College Observatory Circular, vol. 173, pp. 1–3, Mar. 1912, Accessed: Apr. 04, 2024. [Online]. Available: \url{https://articles.adsabs.harvard.edu/abs/1912HarCi.173....1L}
+    ‌
+    \item E. P. Hubble, “Cepheids in spiral nebulae,” The Observatory, vol. 48, pp. 139–142, May 1925, Accessed: Apr. 04, 2024. [Online]. Available: \url{https://articles.adsabs.harvard.edu/abs/1925Obs....48..139H}
+    ‌
+    \item D. G. Turner, “The Progenitors of Classical Cepheid Variables,” Journal of the Royal Astronomical Society of Canada, vol. 90, p. 82, Apr. 1996, Available: \url{https://ui.adsabs.harvard.edu/abs/1996JRASC..90...82T/abstract}
+    ‌
+    \item D. G. Turner, “The PL calibration for Milky Way Cepheids and its implications for the distance scale,” Astrophysics and Space Science, vol. 326, no. 2, pp. 219–231, Jan. 2010, doi: \url{https://doi.org/10.1007/s10509-009-0258-5}.
+    ‌
+    \item H. S. Leavitt, “1777 variables in the Magellanic Clouds,” Annals of Harvard College Observatory, vol. 60, pp. 87-108.3, 1908, Available: \url{https://ui.adsabs.harvard.edu/abs/1908AnHar..60...87L/abstract}
+    ‌
+    \item G. F. Benedict et al., “Astrometry with the [ITAL]Hubble Space Telescope[/ITAL]: A Parallax of the Fundamental Distance Calibrator $\delta$ Cephei,” The Astronomical Journal, vol. 124, no. 3, pp. 1695–1705, Sep. 2002, doi: \url{https://doi.org/10.1086/342014}.
+    ‌
+    \item G. F. Benedict et al., “Hubble Space TelescopeFine Guidance Sensor Parallaxes of Galactic Cepheid Variable Stars: Period-Luminosity Relations,” The Astronomical Journal, vol. 133, no. 4, pp. 1810–1827, Mar. 2007, doi: \url{https://doi.org/10.1086/511980.}
+
+    \item A. W. Rodgers, “Radius Variation and Population Type of Cepheid Variables,” Monthly Notices of the Royal Astronomical Society, vol. 117, no. 1, pp. 85–94, Feb. 1957, doi: \url{https://doi.org/10.1093/mnras/117.1.85}.
+‌  ‌
+    \item A. Udalski et al., “The Optical Gravitational Lensing Experiment. Cepheids in the Magellanic Clouds. IV. Catalogue of Cepheids from the Large Magellanic Cloud,” arXiv.org, Oct. 13, 1999. \url{https://arxiv.org/abs/astro-ph/9908317} (accessed Apr. 04, 2024).
+    ‌
+    \item \url{http://www.caglow.com/info/wtopic/cepheid}. Weekly Topic. Caglow. Retrieved 30 January 2012.
+    
+    \item G. Wallerstein, “The Cepheids of Population II and Related Stars,” Publications of the Astronomical Society of the Pacific, vol. 114, pp. 689–699, Jul. 2002, doi: \url{https://doi.org/10.1086/341698}.
+    ‌
+    \item Maurizio Salaris; Santi Cassisi (13 December 2005). Evolution of Stars and Stellar Populations. John Wiley \& Sons. p. 180. ISBN 978-0-470-09222-4.
+    
+    \item de Boer, Klaas Sjoerds; Seggewiss, Wilhelm (2008). Stars and stellar evolution. L'Editeur: EDP Sciences. p. 172. ISBN 978-2-7598-0356-9.
+    
+    \item C. de Loore; C. Doom (6 December 2012). Structure and Evolution of Single and Binary Stars. Springer Science \& Business Media. pp. 232–. ISBN 9789401125024
+
+    \item Rursus, “English: HR diagram containing lots’a’vartypes,” Wikimedia Commons, Oct. 15, 2008. \url{https://commons.wikimedia.org/wiki/File:HR-vartype.svg}
+
+    \item Rursus, “HR diagram with instability strip added,” Wikimedia Commons, Nov. 25, 2007. \url{https://commons.wikimedia.org/wiki/File:HR-diag-instability-strip.svg}
+‌
+    \item  Australia Telescope National Facility (6 December 2023). Cepheid Variable Stars \& Distance. \url {https://www.atnf.csiro.au/outreach/education/senior/astrophysics/variable_cepheids.html}
+
+    \item Abdel-Sabour, M., Nouh, M., Issa, I., Saleh El-Nawawy, M., Kordi, A., Almostafa, Z., Essam El-Said, A., \& Ali, G. (2009). DETERMINATION OF THE HUBBLE CONSTANT USING CEPHEIDS. Astron. J, 19(1). \url{https://arxiv.org/ftp/arxiv/papers/1409/1409.4168.pdf}
+
+    \item Riess, A. G., Yuan, W., Casertano, S., Macri, L. M., \& Scolnic, D. (2020). The Accuracy of the Hubble Constant Measurement Verified through Cepheid Amplitudes. The Astrophysical Journal Letters. \url{https://doi.org/10.3847/2041-8213/ab9900}
+
+    \item Riess, A. G., Rodney, S. A., Scolnic, D., Shafer, D., Strolger, L., Ferguson, H., Postman, M., Graur, O., Maoz, D., Jha, S. W., Mobasher, B., Casertano, S., Hayden, B., Molino, A., Hjorth, J., Garnavich, P., Jones, D. O., Kirshner, R., Koekemoer, A. M., . . . Coe, D. (2018). Type Ia Supernova Distances at Redshift >1.5 from the Hubble Space TelescopeMulti-cycle Treasury Programs: The Early Expansion Rate. Astrophysical Journal/the Astrophysical Journal, 853(2), 126. \url{https://doi.org/10.3847/1538-4357/aaa5a9}
+    
+    \item NASA. (n.d.). Cepheid Variables as Cosmic Yardsticks. \url{https://imagine.gsfc.nasa.gov/science/questions/cepheid.html}
+
+    \item Benedict, G. Fritz; McArthur, Barbara E.; Feast, Michael W.; Barnes, Thomas G.; Harrison, Thomas E.; Patterson, Richard J.; Menzies, John W.; Bean, Jacob L.; Freedman, Wendy L. (2007). "Hubble Space Telescope Fine Guidance Sensor Parallaxes of Galactic Cepheid Variable Stars: Period-Luminosity Relations". The Astronomical Journal. 133 (4): 1810. \url{https://arxiv.org/abs/astro-ph/0612465}  
+
+    \item W. L. Freedman et al., “Final Results from the Hubble Space TelescopeKey Project to Measure the Hubble Constant,” The Astrophysical Journal, vol. 553, no. 1, pp. 47–72, May 2001, doi: \url{https://doi.org/10.1086/320638.}   
+
+    \item “Lesson 16: Normal Distributions,” online.stat.psu.edu. ‌\url{https://online.stat.psu.edu/stat414/book/export/html/713}
+    
+\end{enumerate}
+
+
+
+\begin{mycomment}
+      
+\end{mycomment}
+
+
+\newpage
+\section*{7. Acknowledgement}
+\normalsize member's contribution to the report: \\
+\normalsize Ip Yan Hei: 
+    \par \hspace{7.5mm} 1. Introduction
+    \par \hspace{7.5mm} 2. Backgrounds and Theoretical Basis 
+    \par \hspace{7.5mm} 5.1-5.5 Appendix
+    \par \hspace{7.5mm} 6. Reference\\
+\normalsize Lui King San: 
+    \par \hspace{7.5mm} 3.1 Measuring distance of celestial object
+    \par \hspace{7.5mm} 3.2 Standard candles
+    \par \hspace{7.5mm} 3.4 Limitations of using Cepheid as distance indicators
+    \par \hspace{7.5mm} 6. Reference\\
+\normalsize Yuen Lok Yin: 
+    \par \hspace{7.5mm} 3.3 Measurement of the Hubble Constant
+    \par \hspace{7.5mm} 4 Conclusion
+    \par \hspace{7.5mm} 5.6 Appendix: the Gaussian distribution
+    \par \hspace{7.5mm} 6. Reference\\
+
+
+
+\end{document}
